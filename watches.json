@@ -1,5 +1,5 @@
 {
-  "interval_seconds": 120,
+  "interval_seconds": 60,
   "watches": [
     {
       "source": "bus",

@@ -30,7 +30,7 @@ def load_env(path=BASE / ".env"):
 
 def load_config(path):
     config = json.loads(path.read_text())
-    interval = int(config.get("interval_seconds", 120))
+    interval = int(config.get("interval_seconds", 60))
     if interval < 60:
         raise ValueError("Tekshirish oralig‘ini kamida 60 soniya qiling")
     watches = {}

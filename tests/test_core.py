@@ -18,7 +18,7 @@ from ticket_finder.telegram import telegram
 class ConfigTests(unittest.TestCase):
     def test_example_watch_is_valid(self):
         interval, watches = load_config(Path("watches.json"))
-        self.assertEqual(interval, 120)
+        self.assertEqual(interval, 60)
         self.assertEqual(len(watches), 2)
 
     def test_bus_url_with_accidental_trailing_space_is_normalized(self):

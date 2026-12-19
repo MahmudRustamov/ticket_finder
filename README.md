@@ -102,6 +102,6 @@ Ixtiyoriy sozlamalar:
 
 - `"time": "19:30"` faqat shu vaqtdagi jo‘nashlarni kuzatadi.
 - `"contains": "Ekonom"` reys yoki vagon nomi bo‘yicha filtrlaydi.
-- `interval_seconds` tekshiruv oralig‘i; kamida 60 soniya. Odatiy qiymat 120 soniya.
+- `interval_seconds` tekshiruv oralig‘i; hozir 60 soniya va eng kam qiymat ham 60 soniya.
 
 Bot yuborilgan xabarlar holatini `state.json` faylida saqlaydi. Jarayon yoki kompyuter uxlab qolsa, kuzatuv to‘xtaydi. Uzluksiz kuzatish uchun bot doim ishlaydigan kompyuter yoki serverda ishga tushirilishi kerak.
