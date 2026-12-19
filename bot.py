@@ -3,6 +3,9 @@ import argparse
 import os
 from pathlib import Path
 
+if os.getenv("RENDER") == "true":
+    os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", "0")
+
 from playwright.sync_api import Error as BrowserError
 
 from ticket_finder.config import BASE, load_env

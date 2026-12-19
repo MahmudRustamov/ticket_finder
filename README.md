@@ -66,6 +66,18 @@ Server `PORT` muhit o‘zgaruvchisidagi portni ishlatadi, qiymat berilmasa `8000
 
 `/health` faqat holatni ko‘rsatadi; har pingda yangi chipta tekshiruvi boshlanmaydi. Bot `watches.json` dagi oraliq bo‘yicha o‘zi tekshiradi. `./run.sh` va `./serve.sh` ni bir vaqtda ishga tushirmang, chunki ular bir xil Telegram bot va `state.json` faylidan foydalanadi.
 
+### Render'da ishga tushirish (Python runtime)
+
+Render servisi Settings sahifasida quyidagilarni kiriting:
+
+| Sozlama | Qiymat |
+| --- | --- |
+| Build Command | `pip install -r requirements.txt && PLAYWRIGHT_BROWSERS_PATH=0 python -m playwright install --only-shell chromium` |
+| Start Command | `python3 server.py` |
+| Health Check Path | `/health` |
+
+Build Command Playwright kutubxonasini va unga mos Chromium headless brauzerini o‘rnatadi. Render Environment sahifasida `TELEGRAM_BOT_TOKEN` va `TELEGRAM_CHAT_ID` ni kiriting. Lokal `.env` Git orqali Render'ga yuborilmaydi. Sozlamalarni saqlagach, yangi deploy boshlang. Logda `Health server: .../health` va ikkala yo‘nalish tekshiruvlari chiqishi kerak.
+
 Bot ishlab turganida shu shaxsiy chatda `/start`, `/status` yoki `/help` yuborsangiz, bot kuzatilayotgan yo‘nalishlarni ko‘rsatadi. Telegram buyruqlari taxminan 5 soniyada bir tekshiriladi; sayt tekshiruvi davom etayotgan bo‘lsa, javob biroz kechikishi mumkin.
 
 `.env` Git uchun e’tiborsiz fayl. Tokenni hech kimga yubormang va kodga kiritmang. Terminalda `export` qilingan qiymatlar `.env` dagi qiymatlardan ustun turadi; eski token qolgan bo‘lsa, `unset TELEGRAM_BOT_TOKEN` bilan olib tashlang.
