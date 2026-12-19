@@ -11,6 +11,7 @@ Bot Avtoticket va UzRailways qidiruv sahifalarini Chromium orqali tekshiradi. Bo
 | `ticket_finder/sources.py` | Avtoticket va UzRailways sahifalari |
 | `ticket_finder/telegram.py` | Telegram API |
 | `ticket_finder/runner.py` | Tekshirish, takror xabarlarni cheklash va holat |
+| `server.py` | Bot bilan birga ishlaydigan `/health` HTTP endpointi |
 | `watches.json` | Kuzatiladigan yo‘nalishlar |
 
 ## Ishga tushirish
@@ -52,6 +53,18 @@ Chiqqan raqamni `.env` faylidagi `TELEGRAM_CHAT_ID=` dan keyin yozing. Botni ish
 ```
 
 `./run.sh` loyiha papkasidan ham, boshqa papkadan ham ishlaydi. Jarayonni to‘xtatish uchun terminalda `Ctrl+C` bosing.
+
+## Cron uchun health server
+
+Botni HTTP server bilan birga ishlatish uchun `./run.sh` o‘rniga quyidagini ishga tushiring:
+
+```bash
+./serve.sh
+```
+
+Server `PORT` muhit o‘zgaruvchisidagi portni ishlatadi, qiymat berilmasa `8000` ni oladi. Lokal tekshiruv: `curl -i http://localhost:8000/health`. Bot ishlayotgan bo‘lsa `200` va `{"status": "ok"}`, bot to‘xtagan bo‘lsa `503` qaytadi. Cron xizmatida ommaviy hosting manzilingizdagi `https://SIZNING-DOMEN/health` URL’ni ping qiling. Lokal `localhost` manzili tashqi cron xizmatidan ochilmaydi.
+
+`/health` faqat holatni ko‘rsatadi; har pingda yangi chipta tekshiruvi boshlanmaydi. Bot `watches.json` dagi oraliq bo‘yicha o‘zi tekshiradi. `./run.sh` va `./serve.sh` ni bir vaqtda ishga tushirmang, chunki ular bir xil Telegram bot va `state.json` faylidan foydalanadi.
 
 Bot ishlab turganida shu shaxsiy chatda `/start`, `/status` yoki `/help` yuborsangiz, bot kuzatilayotgan yo‘nalishlarni ko‘rsatadi. Telegram buyruqlari taxminan 5 soniyada bir tekshiriladi; sayt tekshiruvi davom etayotgan bo‘lsa, javob biroz kechikishi mumkin.
 

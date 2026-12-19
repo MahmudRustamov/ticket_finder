@@ -21,7 +21,7 @@ def load_env(path=BASE / ".env"):
             raise ValueError(f".env {number}-qatorda KEY=VALUE bo‘lishi kerak")
         key, value = line.split("=", 1)
         key, value = key.strip(), value.strip()
-        if key not in {"TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "CHROMIUM_EXECUTABLE"}:
+        if key not in {"TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "CHROMIUM_EXECUTABLE", "HOST", "PORT"}:
             raise ValueError(f".env {number}-qatorda noma’lum sozlama: {key}")
         if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
             value = value[1:-1]
