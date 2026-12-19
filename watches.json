@@ -1,0 +1,18 @@
+{
+  "interval_seconds": 120,
+  "watches": [
+    {
+      "source": "bus",
+      "label": "Toshkent → Denov (Avtoticket)",
+      "url": "https://avtoticket.uz/trips/1726/1722210/2026-12-20"
+    },
+    {
+      "enabled": true,
+      "source": "train",
+      "label": "Toshkent → Denov (UzRailways)",
+      "from": "Toshkent",
+      "to": "Denov",
+      "date": "2026-12-19"
+    }
+  ]
+}

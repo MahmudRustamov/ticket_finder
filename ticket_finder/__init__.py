@@ -1,0 +1,1 @@
+"""Ticket availability monitor."""

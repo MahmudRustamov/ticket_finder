@@ -1,0 +1,9 @@
+.env
+.venv/
+.browser-cache/
+__pycache__/
+*.pyc
+state.json
+bot.log
+bot.pid
+.DS_Store
