@@ -96,12 +96,12 @@ Telegramga ulanish xatosi chiqsa, avval `curl -I --max-time 10 https://api.teleg
 
 `watches.json` ichida 2026-12-20 uchun Toshkent → Denov avtobus havolasi bor. Boshqa sana yoki yo‘nalish uchun Avtoticket qidiruv natijasidagi to‘liq `/trips/…` havolasini qo‘ying. O‘tgan sana kuzatilmaydi.
 
-Poyezd kuzatuvi hozir yoqilgan: Toshkent → Denov, 2026-12-19. Boshqa yo‘nalish yoki sana uchun `train` yozuvidagi `from`, `to`, `date` maydonlarini o‘zgartiring. Stansiya nomlari UzRailways qidiruvidagi nomlarga mos bo‘lsin.
+Poyezd kuzatuvi hozir yoqilgan: Toshkent → Denov, 2026-12-20. Boshqa yo‘nalish yoki sana uchun `train` yozuvidagi `from`, `to`, `date` maydonlarini o‘zgartiring. Stansiya nomlari UzRailways qidiruvidagi nomlarga mos bo‘lsin.
 
 Ixtiyoriy sozlamalar:
 
 - `"time": "19:30"` faqat shu vaqtdagi jo‘nashlarni kuzatadi.
 - `"contains": "Ekonom"` reys yoki vagon nomi bo‘yicha filtrlaydi.
-- `interval_seconds` tekshiruv oralig‘i; kamida 60 soniya. Odatiy qiymat 120 soniya.
+- `interval_seconds` tekshiruv oralig‘i; hozir 60 soniya va eng kam qiymat ham 60 soniya.
 
 Bot yuborilgan xabarlar holatini `state.json` faylida saqlaydi. Jarayon yoki kompyuter uxlab qolsa, kuzatuv to‘xtaydi. Uzluksiz kuzatish uchun bot doim ishlaydigan kompyuter yoki serverda ishga tushirilishi kerak.

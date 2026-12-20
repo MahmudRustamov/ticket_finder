@@ -1,5 +1,5 @@
 {
-  "interval_seconds": 120,
+  "interval_seconds": 60,
   "watches": [
     {
       "source": "bus",
@@ -12,7 +12,7 @@
       "label": "Toshkent → Denov (UzRailways)",
       "from": "Toshkent",
       "to": "Denov",
-      "date": "2026-12-21"
+      "date": "2026-12-20"
     }
   ]
 }
