@@ -27,8 +27,8 @@ def bus_offers(rows):
 
 def rail_offers(rows):
     offers = []
-    for departure, name, number, sold_out, fares in rows:
-        if sold_out:
+    for departure, name, number, unavailable, fares in rows:
+        if unavailable:
             continue
         if not number or not fares or len(fares) % 3:
             raise ValueError("Poyezd vagonlari yoki joylar soni o‘qilmadi")
@@ -105,18 +105,22 @@ def check_rail(page, watch, day):
     rows = page.locator("li.direction__item")
     empty = page.get_by_text(re.compile(r"^Poyezdlar (topilmadi|mavjud emas)$", re.I))
     rows.first.or_(empty).first.wait_for()
-    data = rows.evaluate_all("""rows => rows.map(row => {
+    return rail_offers(read_rail_rows(rows)), RAILWAY
+
+
+def read_rail_rows(rows):
+    return rows.evaluate_all("""rows => rows.map(row => {
         const text = selector => row.querySelector(selector)?.innerText.trim() ?? '';
         const [name, number] = text(':scope > .info__item').split('\\n');
         return [
             text('.info__part--first').split('\\n')[0],
             name,
             number ?? '',
-            Boolean(row.querySelector('.train-sold')),
+            Boolean(row.querySelector('.train-sold')) ||
+                row.innerText.includes('Faqat kassada sotiladi'),
             [...row.querySelectorAll('.info__part--third > .info__item')]
                 .map(cell => cell.innerText.trim())
         ];
     })""")
-    return rail_offers(data), RAILWAY
 
 

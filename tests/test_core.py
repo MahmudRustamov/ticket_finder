@@ -59,6 +59,13 @@ class OffersTests(unittest.TestCase):
         self.assertEqual((bus[0].departure, bus[0].seats), ("16:00", 2))
         self.assertEqual((train[0].key, train[0].seats), ("16:00|7|Ekonom", 3))
 
+    def test_unavailable_train_does_not_hide_later_seats(self):
+        offers = rail_offers([
+            ["14:48", "Poyezd", "302З", True, []],
+            ["21:12", "Poyezd", "082Ф", False, ["Kupe", "1", "200"]],
+        ])
+        self.assertEqual([offer.key for offer in offers], ["21:12|082Ф|Kupe"])
+
     def test_state_is_written(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"
